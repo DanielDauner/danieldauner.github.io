@@ -65,15 +65,24 @@ def get_author_dict():
         "Yakov Miron": "https://www.linkedin.com/in/yakov-miron-0826121b/",
         "Marco Aiello": "http://aiellom.it/",
         "Simon Gerstenecker": "https://www.linkedin.com/in/simon-gerstenecker/",
-        "Xinshuo Weng": "https://research.nvidia.com/person/xinshuo-weng",
-        "Zhiyu Huang": "https://mczhi.github.io/",
         "Jens Beißwenger": "https://www.linkedin.com/in/jens-beißwenger-a82430258",
         "Bernhard Jaeger": "https://kait0.github.io/",
+        "Long Nguyen": "https://ln2697.github.io/",
+        "Micha Fauth": "https://www.linkedin.com/in/micha-fauth-b4492a22b/",
+        "Maximilian Igl": "https://maximilianigl.com/",
+        "Yiyi Liao": "https://yiyiliao.github.io/",
+        "Dzmitry Tsishkou": "https://www.linkedin.com/in/dzmitry-tsishkou-9b287724/",
+        "Christina Tze": "https://raniatze.github.io/",
     }
 
 
 def generate_person_html(
-    persons, connection=", ", make_bold=True, make_bold_name="Daniel Dauner", add_links=True, equal_contribution=None
+    persons,
+    connection=", ",
+    make_bold=True,
+    make_bold_name="Daniel Dauner",
+    add_links=True,
+    equal_contribution=None,
 ):
     links = get_author_dict() if add_links else {}
     s = ""
@@ -88,7 +97,9 @@ def generate_person_html(
                 string_part_i += " "
             string_part_i += name_part_i
         if string_part_i in links.keys():
-            string_part_i = f'<a href="{links[string_part_i]}" target="_blank">{string_part_i}</a>'
+            string_part_i = (
+                f'<a href="{links[string_part_i]}" target="_blank">{string_part_i}</a>'
+            )
         if make_bold and string_part_i == make_bold_name:
             string_part_i = f'<span style="font-weight: bold";>{make_bold_name}</span>'
         if idx < equal_contributors:
@@ -103,37 +114,42 @@ def get_paper_entry(entry_key, entry):
     s = """<div style="margin-bottom: 3em;"> <div class="row"><div class="col-sm-3">"""
     if "gif" in entry.fields.keys():
         gif_container = f"""<div class="gif-container">
-            <img src="{entry.fields['img']}" class="static img-fluid img-thumbnail" alt="Static Image">
-            <img src="{entry.fields['gif']}" class="animated img-fluid img-thumbnail" alt="Animated GIF">
+            <img src="{entry.fields["img"]}" class="static img-fluid img-thumbnail" alt="Static Image">
+            <img src="{entry.fields["gif"]}" class="animated img-fluid img-thumbnail" alt="Animated GIF">
         </div>"""
         s += gif_container
 
     else:
-
-        s += f"""<img src="{entry.fields['img']}" class="img-fluid img-thumbnail" alt="Project image">"""
+        s += f"""<img src="{entry.fields["img"]}" class="img-fluid img-thumbnail" alt="Project image">"""
     s += """</div><div class="col-sm-9">"""
 
     if "award" in entry.fields.keys():
-        s += f"""<a href="{entry.fields['html']}" target="_blank">{entry.fields['title']}</a> <span style="color: red;">({entry.fields['award']})</span><br>"""
+        s += f"""<a href="{entry.fields["html"]}" target="_blank">{entry.fields["title"]}</a> <span style="color: red;">({entry.fields["award"]})</span><br>"""
     else:
         if "html" in entry.fields.keys():
-            s += f"""<a href="{entry.fields['html']}" target="_blank">{entry.fields['title']}</a> <br>"""
+            s += f"""<a href="{entry.fields["html"]}" target="_blank">{entry.fields["title"]}</a> <br>"""
         else:
-            s += f"""{entry.fields['title']} <br>"""
+            s += f"""{entry.fields["title"]} <br>"""
 
     if "equal_contribution" in entry.fields.keys():
-        s += f"""{generate_person_html(entry.persons['author'], equal_contribution=int(entry.fields['equal_contribution']))} <br>"""
+        s += f"""{generate_person_html(entry.persons["author"], equal_contribution=int(entry.fields["equal_contribution"]))} <br>"""
     else:
-        s += f"""{generate_person_html(entry.persons['author'])} <br>"""
+        s += f"""{generate_person_html(entry.persons["author"])} <br>"""
 
     if "booktitle" in entry.fields.keys():
-        s += f"""<span style="font-style: italic;">{entry.fields['booktitle']}</span>, {entry.fields['year']} <br>"""
+        s += f"""<span style="font-style: italic;">{entry.fields["booktitle"]}</span>, {entry.fields["year"]} <br>"""
     elif "journal" in entry.fields.keys():
-        s += f"""<span style="font-style: italic;">{entry.fields['journal']}</span>, {entry.fields['year']} <br>"""
+        s += f"""<span style="font-style: italic;">{entry.fields["journal"]}</span>, {entry.fields["year"]} <br>"""
     else:
-        s += f"""<span style="font-style: italic;">{entry.fields['school']}</span>, {entry.fields['year']} <br>"""
+        s += f"""<span style="font-style: italic;">{entry.fields["school"]}</span>, {entry.fields["year"]} <br>"""
 
-    artefacts = {"pdf": "Paper", "supp": "Supplemental", "video": "Video", "poster": "Poster", "code": "Code"}
+    artefacts = {
+        "pdf": "Paper",
+        "supp": "Supplemental",
+        "video": "Video",
+        "poster": "Poster",
+        "code": "Code",
+    }
     i = 0
     for k, v in artefacts.items():
         if k in entry.fields.keys():
@@ -162,10 +178,10 @@ def get_paper_entry(entry_key, entry):
 
 def get_talk_entry(entry_key, entry):
     s = """<div style="margin-bottom: 3em;"> <div class="row"><div class="col-sm-3">"""
-    s += f"""<img src="{entry.fields['img']}" class="img-fluid img-thumbnail" alt="Project image">"""
+    s += f"""<img src="{entry.fields["img"]}" class="img-fluid img-thumbnail" alt="Project image">"""
     s += """</div><div class="col-sm-9">"""
-    s += f"""{entry.fields['title']}<br>"""
-    s += f"""<span style="font-style: italic;">{entry.fields['booktitle']}</span>, {entry.fields['year']} <br>"""
+    s += f"""{entry.fields["title"]}<br>"""
+    s += f"""<span style="font-style: italic;">{entry.fields["booktitle"]}</span>, {entry.fields["year"]} <br>"""
 
     artefacts = {"slides": "Slides", "video": "Recording"}
     i = 0
@@ -183,22 +199,22 @@ def get_talk_entry(entry_key, entry):
 
 def get_uni_entry(entry_key, entry):
     s = """<div style="margin-bottom: 3em;"> <div class="row"><div class="col-sm-3">"""
-    s += f"""<img src="{entry.fields['img']}" class="img-fluid img-thumbnail" alt="Project image">"""
+    s += f"""<img src="{entry.fields["img"]}" class="img-fluid img-thumbnail" alt="Project image">"""
     s += """</div><div class="col-sm-9">"""
     # s += f"""{entry.fields['title']}<br>"""
     if "award" in entry.fields.keys():
-        s += f"""<a href="{entry.fields['html']}" target="_blank">{entry.fields['title']}</a> <span style="color: red;">({entry.fields['award']})</span><br>"""
+        s += f"""<a href="{entry.fields["html"]}" target="_blank">{entry.fields["title"]}</a> <span style="color: red;">({entry.fields["award"]})</span><br>"""
     else:
         if "html" in entry.fields.keys():
-            s += f"""<a href="{entry.fields['html']}" target="_blank">{entry.fields['title']}</a> <br>"""
+            s += f"""<a href="{entry.fields["html"]}" target="_blank">{entry.fields["title"]}</a> <br>"""
         else:
-            s += f"""{entry.fields['title']} <br>"""
-    s += f"""{generate_person_html(entry.persons['author'])} <br>"""
+            s += f"""{entry.fields["title"]} <br>"""
+    s += f"""{generate_person_html(entry.persons["author"])} <br>"""
 
     if "school" in entry.fields.keys():
-        s += f"""<span style="font-style: italic;">{entry.fields['school']}</span>, {entry.fields['year']} <br>"""
+        s += f"""<span style="font-style: italic;">{entry.fields["school"]}</span>, {entry.fields["year"]} <br>"""
     elif "booktitle" in entry.fields.keys():
-        s += f"""<span style="font-style: italic;">{entry.fields['booktitle']}</span>, {entry.fields['year']} <br>"""
+        s += f"""<span style="font-style: italic;">{entry.fields["booktitle"]}</span>, {entry.fields["year"]} <br>"""
 
     artefacts = {"pdf": "Paper", "video": "Video", "code": "Code"}
     i = 0
@@ -318,7 +334,7 @@ def get_index_html():
     integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     {extra_style}
-  <title>{name[0] + ' ' + name[1]}</title>
+  <title>{name[0] + " " + name[1]}</title>
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
 </head>
 <body>
