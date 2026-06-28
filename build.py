@@ -12,16 +12,14 @@ def get_personal_data():
     bio_text = f"""
     
                 <p>
-                    I am a PhD student at the <a href="https://uni-tuebingen.de/" target="_blank">University of Tübingen</a>, where I am part of the <a href="https://uni-tuebingen.de/fakultaeten/mathematisch-naturwissenschaftliche-fakultaet/fachbereiche/informatik/lehrstuehle/autonomous-vision/home/" target="_blank">Autonomous Vision Group</a> and supervised by <a href="https://www.cvlibs.net/" target="_blank">Prof. Andreas Geiger</a>. 
-                <p>
-                    <span style="font-weight: bold;">Interests:</span>
-                     My research interest lies in the intersection of machine learning and robotics, where I am deeply fascinated by autonomous driving. Specifically, I am exploring data-driven simulation and representation learning for vehicle motion planning. My ultimate goal is to contribute to the realization of fully autonomous cars.
-                </p>
+                    I am a co-founder of <a href="https://kesai.eu/" target="_blank">KE:SAI</a>, a final-year PhD student at the <a href="https://uni-tuebingen.de/fakultaeten/mathematisch-naturwissenschaftliche-fakultaet/fachbereiche/informatik/lehrstuehle/autonomous-vision/home/" target="_blank">Autonomous Vision Group</a> in Tübingen, and a Research Intern with the <a href="https://research.nvidia.com/labs/avg/" target="_blank">NVIDIA Autonomous Vehicle Research Group</a> in Zürich.
+    
                 <p>
                     <span style="font-weight: bold;">Bio:</span>
                     I received my BSc in Bioinformatics in 2021 and my MSc in Computer Science in 2023 (with distinction) at the University of Tübingen. 
                     The highlight of my master's education was developing a vehicle motion planner that won the <a href="https://opendrivelab.com/AD23Challenge.html#nuplan_planning" target="_blank">2023 nuPlan challenge</a>. 
                     In 2024, I started my PhD at the <a href="https://uni-tuebingen.de/fakultaeten/mathematisch-naturwissenschaftliche-fakultaet/fachbereiche/informatik/lehrstuehle/autonomous-vision/home/" target="_blank">Autonomous Vision Group</a>, supervised by <a href="https://www.cvlibs.net/" target="_blank">Prof. Andreas Geiger</a>, and joined the <a href="https://imprs.is.mpg.de/" target="_blank">International Max Planck Research School for Intelligent Systems</a>.
+                    My research focuses on applications of data-driven simulation for autonomous vehicles, where I have published methods on scalable evaluation of end-to-end systems, generative modeling for driving scenarios, and simulation-based training with reinforcement learning.
                 </p>
                 <p>For any inquiries, feel free to write an email!</p>
                 <p>
@@ -73,6 +71,11 @@ def get_author_dict():
         "Yiyi Liao": "https://yiyiliao.github.io/",
         "Dzmitry Tsishkou": "https://www.linkedin.com/in/dzmitry-tsishkou-9b287724/",
         "Christina Tze": "https://raniatze.github.io/",
+        "Bastian Berle": "https://www.linkedin.com/in/bastian-berle/",
+        "Valentin Charraut": "https://www.linkedin.com/in/valentin-charraut-6b3018214/",
+        "Jiabao Wang": "https://github.com/lanbo-xiao",
+        "Changhui Jing": "https://github.com/szpk",
+        "Holger Caesar": "https://sites.google.com/it-caesar.de/homepage/",
     }
 
 
