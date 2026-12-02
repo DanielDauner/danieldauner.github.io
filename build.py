@@ -76,6 +76,11 @@ def get_author_dict():
         "Jiabao Wang": "https://github.com/lanbo-xiao",
         "Changhui Jing": "https://github.com/szpk",
         "Holger Caesar": "https://sites.google.com/it-caesar.de/homepage/",
+        "Peter Karkus": "https://peterkarkus.com/",
+        "Lan Feng": "https://alan-lanfeng.github.io/",
+        "Yuxiao Chen": "https://research.nvidia.com/person/yuxiao-chen",
+        "Alexander Naumann": "https://de.linkedin.com/in/alexander-naumann",
+        "Jef Packer": "https://www.jefpacker.ai/",
     }
 
 
@@ -152,6 +157,7 @@ def get_paper_entry(entry_key, entry):
         "video": "Video",
         "poster": "Poster",
         "code": "Code",
+        "blog": "Blog",
     }
     i = 0
     for k, v in artefacts.items():
